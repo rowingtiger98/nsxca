@@ -49,7 +49,7 @@ $isFreeIssue = function (array $i) use ($magazine): bool {
     $home = $magazine()->homeIssue();
     return $home !== null && $home['pdf'] === $i['pdf'];
 };
-$mayReadAll = fn (): bool => is_active_member(current_member()) || is_admin(current_member());
+$mayReadAll = fn (): bool => is_active_member(current_member()) || can_edit_magazine(current_member());
 
 $router->get('/members-only/nsx-driver', function () use ($requireActiveMember, $magazine) {
     $requireActiveMember();
@@ -76,7 +76,7 @@ $router->get('/nsx-driver', function () use ($magazine) {
 $router->get('/nsx-driver/{year}/{issue}', function (string $year, string $issue) use ($findIssue, $notFound, $isFreeIssue, $requireActiveMember) {
     $i = $findIssue($year, $issue) ?? $notFound();
     $free = $isFreeIssue($i);
-    if (!$free && !is_admin(current_member())) {
+    if (!$free && !can_edit_magazine(current_member())) {
         $requireActiveMember();   // log in, or the renew page
     }
     render('magazine-reader', [
@@ -110,6 +110,16 @@ $router->get('/nsx-driver/{year}/{issue}/cover', function (string $year, string 
 });
 
 /* ---------- Web admin: upload and manage issues ---------- */
+
+// Web masters and NSX Driver editors.
+$requireMagazineEditor = function () use ($requireMember): array {
+    $m = $requireMember();
+    if (!can_edit_magazine($m)) {
+        render('404', ['title' => 'Page not found'], 404);
+        exit;
+    }
+    return $m;
+};
 
 // Largest PDF we can take: the site limit, or PHP's upload limits if lower.
 $magazineMaxBytes = function (): int {
@@ -159,15 +169,15 @@ $tooLarge = function (string $back) {
     }
 };
 
-$router->get('/admin/magazine', function () use ($requireAdmin, $magazineAdminPage) {
-    $requireAdmin();
+$router->get('/admin/magazine', function () use ($requireMagazineEditor, $magazineAdminPage) {
+    $requireMagazineEditor();
     $magazineAdminPage();
 });
 
-$router->post('/admin/magazine', function () use ($requireAdmin, $magazine, $magazineAdminPage, $magazineMaxBytes, $postedCover, $tooLarge) {
+$router->post('/admin/magazine', function () use ($requireMagazineEditor, $magazine, $magazineAdminPage, $magazineMaxBytes, $postedCover, $tooLarge) {
     $tooLarge('/admin/magazine');
     csrf_check();
-    $requireAdmin();
+    $requireMagazineEditor();
 
     $form = [
         'year'       => trim((string) ($_POST['year'] ?? '')),
@@ -217,16 +227,16 @@ $router->post('/admin/magazine', function () use ($requireAdmin, $magazine, $mag
     redirect('/admin/magazine');
 });
 
-$router->get('/admin/magazine/{year}/{issue}', function (string $year, string $issue) use ($requireAdmin, $findIssue, $notFound) {
-    $requireAdmin();
+$router->get('/admin/magazine/{year}/{issue}', function (string $year, string $issue) use ($requireMagazineEditor, $findIssue, $notFound) {
+    $requireMagazineEditor();
     $i = $findIssue($year, $issue) ?? $notFound();
     render('admin-magazine-edit', ['title' => 'Edit ' . $i['label'], 'issue' => $i, 'highlights' => implode("\n", $i['highlights']), 'errors' => []]);
 });
 
-$router->post('/admin/magazine/{year}/{issue}', function (string $year, string $issue) use ($requireAdmin, $findIssue, $notFound, $magazine, $postedCover, $tooLarge) {
+$router->post('/admin/magazine/{year}/{issue}', function (string $year, string $issue) use ($requireMagazineEditor, $findIssue, $notFound, $magazine, $postedCover, $tooLarge) {
     $tooLarge("/admin/magazine/$year/$issue");
     csrf_check();
-    $requireAdmin();
+    $requireMagazineEditor();
     $i = $findIssue($year, $issue) ?? $notFound();
     $errors = [];
     $cover = $postedCover($errors);
@@ -248,9 +258,9 @@ $router->post('/admin/magazine/{year}/{issue}', function (string $year, string $
     redirect('/admin/magazine');
 });
 
-$router->post('/admin/magazine/{year}/{issue}/delete', function (string $year, string $issue) use ($requireAdmin, $findIssue, $notFound, $magazine) {
+$router->post('/admin/magazine/{year}/{issue}/delete', function (string $year, string $issue) use ($requireMagazineEditor, $findIssue, $notFound, $magazine) {
     csrf_check();
-    $requireAdmin();
+    $requireMagazineEditor();
     $i = $findIssue($year, $issue) ?? $notFound();
     $magazine()->delete($i);
     flash('Deleted NSX Driver ' . $i['label'] . ' from the site.');

@@ -532,6 +532,8 @@ require ROOT . '/src/Routes/regions.php';
 require ROOT . '/src/Routes/regional-events.php';
 // /nsx-driver/... (NSX Driver magazine reader, PDF and cover)
 require ROOT . '/src/Routes/magazine.php';
+// /admin/roles (overlords give and remove site roles)
+require ROOT . '/src/Routes/roles.php';
 
 $router->get('/admin/board', function () use ($requireAdmin, $withBoard) {
     $requireAdmin();

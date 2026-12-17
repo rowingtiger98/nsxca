@@ -231,11 +231,63 @@ function ini_bytes(string $key): int
     };
 }
 
-/** Wild Apricot account administrator (full access)? Gates the /admin tools. */
+/*
+ * Roles. Wild Apricot grants two: account administrators are web masters, and
+ * Club Role "Regional Representatives" are reps. An overlord can give anyone
+ * any role on this site (nsxca_site_roles). Overlords in config 'overlords'
+ * (server config.local.php) are permanent and can't be removed from the site.
+ */
+
+/** Site roles given to this member on /admin/roles (role keys). Empty if the database can't be read. */
+function site_roles(?array $member = null): array
+{
+    static $cache = [];
+    $member ??= current_member();
+    if (!$member) {
+        return [];
+    }
+    $key = ($member['id'] ?? '') . '|' . strtolower((string) ($member['email'] ?? ''));
+    if (!isset($cache[$key])) {
+        $cache[$key] = [];
+        if (NSXCA\Db::configured()) {
+            try {
+                $cache[$key] = (new NSXCA\Repositories\SiteRoles(NSXCA\Db::pdo()))->forPerson((int) ($member['id'] ?? 0), (string) ($member['email'] ?? ''));
+            } catch (Throwable $ex) {
+                error_log('[roles] could not read site roles: ' . $ex->getMessage());
+            }
+        }
+    }
+    return $cache[$key];
+}
+
+function has_site_role(string $role, ?array $member = null): bool
+{
+    return in_array($role, site_roles($member), true);
+}
+
+/** Permanent overlords: emails in config 'overlords' (comma-separated or a list). */
+function config_overlords(): array
+{
+    $v = config('overlords', []);
+    $list = is_array($v) ? $v : explode(',', (string) $v);
+    return array_values(array_filter(array_map(fn ($e) => strtolower(trim((string) $e)), $list)));
+}
+
+/** Can give and remove roles on this site. Also a web master. */
+function is_overlord(?array $member = null): bool
+{
+    $member ??= current_member();
+    if (!$member) {
+        return false;
+    }
+    return in_array(strtolower(trim((string) ($member['email'] ?? ''))), config_overlords(), true) || has_site_role('overlord', $member);
+}
+
+/** Web master: every admin tool. Wild Apricot account administrators, site web masters and overlords. */
 function is_admin(?array $member = null): bool
 {
     $member ??= current_member();
-    return $member !== null && !empty($member['is_admin']);
+    return $member !== null && (!empty($member['is_admin']) || has_site_role('webmaster', $member) || is_overlord($member));
 }
 
 /** The member's Club Role from Wild Apricot ("Regional Representatives"...), or null. */
@@ -246,14 +298,58 @@ function club_role(?array $member = null): ?string
     return $role === '' || strcasecmp($role, 'None') === 0 ? null : $role;
 }
 
+/** Regional representative, from the Wild Apricot Club Role or a site role. Their region comes from the region's representative. */
 function is_region_rep(?array $member = null): bool
 {
-    return preg_replace('/[^a-z]/', '', strtolower((string) club_role($member))) === 'regionalrepresentatives';
+    $member ??= current_member();
+    return preg_replace('/[^a-z]/', '', strtolower((string) club_role($member))) === 'regionalrepresentatives'
+        || has_site_role('region_rep', $member);
 }
 
-/** Should the header show the Admin link? Admins, plus members whose Club Role has tools. */
+/** Approve, edit and delete regional events in every region. */
+function can_manage_all_events(?array $member = null): bool
+{
+    return is_admin($member) || has_site_role('events_coordinator', $member);
+}
+
+/** Upload, edit and delete NSX Driver issues. */
+function can_edit_magazine(?array $member = null): bool
+{
+    return is_admin($member) || has_site_role('driver_editor', $member);
+}
+
+/** The shop tool (once the store is connected). */
+function can_manage_shop(?array $member = null): bool
+{
+    return is_admin($member) || has_site_role('shop_manager', $member);
+}
+
+/** Does this member have any admin tools? */
 function has_tools(?array $member = null): bool
 {
     $member ??= current_member();
-    return $member !== null && (is_admin($member) || is_region_rep($member));
+    return $member !== null && (is_admin($member) || is_region_rep($member) || site_roles($member) !== []);
+}
+
+/** Labels of everything this member can do, for "Your roles" on the account page. */
+function role_labels(?array $member = null): array
+{
+    $member ??= current_member();
+    if (!$member) {
+        return [];
+    }
+    $out = [];
+    if (is_overlord($member)) {
+        $out[] = 'Overlord';
+    }
+    if (!empty($member['is_admin'])) {
+        $out[] = 'Web master (Wild Apricot administrator)';
+    }
+    foreach (site_roles($member) as $r) {
+        $out[] = NSXCA\Repositories\SiteRoles::label($r);
+    }
+    if (preg_replace('/[^a-z]/', '', strtolower((string) club_role($member))) === 'regionalrepresentatives') {
+        $out[] = 'Regional representative (Wild Apricot Club Role)';
+    }
+    return array_values(array_unique($out));
 }
