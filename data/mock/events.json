@@ -1,0 +1,101 @@
+[
+  {
+    "id": 9001, "slug": "southeast-cars-coffee-dec", "name": "SouthEast Cars & Coffee", "type": "social", "region": "southeast",
+    "start": "2026-12-06T08:00:00", "end": "2026-12-06T11:00:00",
+    "venue": "Venue TBA", "city": "Raleigh", "state": "NC",
+    "image": "hero/group-red-oak.jpg", "image_style": "photo",
+    "summary": "Kick off the holiday season with coffee, donuts and a parking lot full of NSXs.",
+    "description": ["Bring your NSX (or whatever you drove) and meet the SouthEast region. Families welcome.", "No registration fee — RSVP so we can save you a spot in the NSX row."],
+    "registration": {"open": true, "url": null, "member_price": 0, "guest_price": 0, "spots_left": 40}
+  },
+  {
+    "id": 9002, "slug": "northeast-holiday-dinner", "name": "NorthEast Holiday Dinner", "type": "social", "region": "northeast",
+    "start": "2026-12-13T18:00:00", "end": "2026-12-13T21:30:00",
+    "venue": "Restaurant TBA", "city": "Princeton", "state": "NJ",
+    "image": "hero/interior.jpg", "image_style": "photo",
+    "summary": "Annual dinner, raffle and year-in-review slideshow for the NorthEast region.",
+    "description": ["Our yearly get-together to celebrate the season with the NorthEast crew.", "Raffle proceeds go to NSXCA Cares."],
+    "registration": {"open": true, "url": null, "member_price": 55, "guest_price": 65, "spots_left": 18}
+  },
+  {
+    "id": 9003, "slug": "midwest-winter-tech-day", "name": "MidWest Winter Tech Day", "type": "regional", "region": "midwest",
+    "start": "2027-01-23T09:00:00", "end": "2027-01-23T16:00:00",
+    "venue": "Member shop (TBA)", "city": "Columbus", "state": "OH",
+    "image": "hero/nsxr-wing.jpg", "image_style": "photo",
+    "summary": "Lift time, timing-belt demos and a Q&A with NSX specialists while the roads are salty.",
+    "description": ["Hands-on tech sessions covering common maintenance items, plus a parts swap table.", "Lunch provided."],
+    "registration": {"open": true, "url": null, "member_price": 25, "guest_price": 40, "spots_left": 22}
+  },
+  {
+    "id": 9004, "slug": "nsx-westfest-2027", "name": "NSX WestFest 2027", "type": "regional", "region": "southwest",
+    "start": "2027-03-12T09:00:00", "end": "2027-03-14T17:00:00",
+    "venue": "Host hotel TBA", "city": "Las Vegas", "state": "NV",
+    "image": "events/westfest.png", "image_style": "logo", "banner": "events/vegas-night.jpg",
+    "summary": "A weekend of desert drives, a track day and Las Vegas nights with the western regions.",
+    "description": ["WestFest returns to fabulous Las Vegas with scenic drives through Red Rock and Valley of Fire.", "Optional track session and a group dinner on the Strip."],
+    "registration": {"open": true, "url": null, "member_price": 195, "guest_price": 245, "spots_left": 35}
+  },
+  {
+    "id": 9005, "slug": "nsx-mid-east-meet-2027", "name": "NSX Mid East Meet 2027", "type": "regional", "region": "southeast",
+    "start": "2027-05-14T09:00:00", "end": "2027-05-16T15:00:00",
+    "venue": "Venue TBA", "city": "Raleigh", "state": "NC",
+    "image": "events/mid-east-meet.png", "image_style": "logo",
+    "summary": "Three days of drives, a car show and good company in the heart of North Carolina.",
+    "description": ["The Mid East Meet brings together NSX owners from across the East Coast.", "Car show, scenic drive and banquet included."],
+    "registration": {"open": true, "url": null, "member_price": 150, "guest_price": 190, "spots_left": 12}
+  },
+  {
+    "id": 9006, "slug": "nsxpedition-2027", "name": "NSXpedition 2027", "type": "regional", "region": "southeast",
+    "start": "2027-06-18T09:00:00", "end": "2027-06-20T16:00:00",
+    "venue": "Mountain lodge TBA", "city": "Smoky Mountains", "state": "TN",
+    "image": "events/nsxpedition.png", "image_style": "logo-dark",
+    "summary": "Mountain roads, curves by the hundred and a cabin weekend with fellow NSX drivers.",
+    "description": ["A driving-focused weekend on some of the best roads in the East.", "Limited to keep group sizes manageable."],
+    "registration": {"open": false, "url": null, "member_price": 175, "guest_price": 225, "spots_left": null}
+  },
+  {
+    "id": 9007, "slug": "nsxtra-2027", "name": "NSXTRA 2027", "type": "regional", "region": "international",
+    "start": "2027-07-23T09:00:00", "end": "2027-07-25T16:00:00",
+    "venue": "Location TBA", "city": "", "state": "Canada",
+    "image": "events/nsxtra.png", "image_style": "logo-dark",
+    "summary": "Our Canadian friends host a summer weekend of drives and hospitality north of the border.",
+    "description": ["Details coming soon from the NSXTRA organisers."],
+    "registration": {"open": false, "url": null, "member_price": null, "guest_price": null, "spots_left": null}
+  },
+  {
+    "id": 9008, "slug": "nsxpo-2027", "name": "NSXPO 2027", "type": "nsxpo", "region": null, "featured": true,
+    "start": "2027-09-29T09:00:00", "end": "2027-10-03T17:00:00",
+    "venue": "Host city announcement coming soon", "city": "", "state": "",
+    "image": "hero/garage-lineup.jpg", "image_style": "photo",
+    "summary": "The largest gathering of NSX owners outside Japan. Track days, tours, banquet and NSXCA Cares charity drive.",
+    "description": ["NSXPO is the annual gathering of the NSX Club of America — a long weekend of HPDE track days, scenic drives, industry guests, vendors and friends.", "Host city and venues will be announced to members first. Dates shown are placeholders."],
+    "registration": {"open": false, "url": null, "member_price": null, "guest_price": null, "spots_left": null}
+  },
+  {
+    "id": 8001, "slug": "nsxpo-2026", "name": "NSXPO 2026 — Florida", "type": "nsxpo", "region": "southeast",
+    "start": "2026-10-01T09:00:00", "end": "2026-10-05T17:00:00",
+    "venue": "Venues on recap page", "city": "", "state": "FL",
+    "image": "hero/red-nose.jpg", "image_style": "photo",
+    "summary": "Five days of Florida sunshine, track time and the NSXCA family.",
+    "description": ["Thank you to everyone who joined us in Florida. Recap, photos and video coming soon."],
+    "registration": {"open": false, "url": null, "member_price": null, "guest_price": null, "spots_left": null}
+  },
+  {
+    "id": 8002, "slug": "nsxpo-2025", "name": "NSXPO 2025 — Tacoma / Seattle", "type": "nsxpo", "region": "northwest",
+    "start": "2025-09-24T09:00:00", "end": "2025-09-28T17:00:00",
+    "venue": "Pacific Northwest", "city": "Tacoma / Seattle", "state": "WA",
+    "image": "hero/red-side.jpg", "image_style": "photo",
+    "summary": "NSXPO in the Pacific Northwest. Watch the recap video and relive the experience.",
+    "description": ["The 2025 NSXPO was hosted in Tacoma / Seattle, Washington. (Dates in this mock are placeholders.)"],
+    "registration": {"open": false, "url": null, "member_price": null, "guest_price": null, "spots_left": null}
+  },
+  {
+    "id": 8003, "slug": "nsxpo-2024", "name": "NSXPO 2024 — Grapevine, TX", "type": "nsxpo", "region": "southcentral",
+    "start": "2024-10-23T09:00:00", "end": "2024-10-27T17:00:00",
+    "venue": "Hilton Lakes DFW · G2 Motorsports Park", "city": "Grapevine", "state": "TX",
+    "image": "hero/garage-lineup.jpg", "image_style": "photo",
+    "summary": "Grapevine, Texas — HPDE at G2 Motorsports Park and $38,180 raised for NSXCA Cares.",
+    "description": ["Social hotel: Hilton Lakes DFW Conference Center, Grapevine TX. Track HPDE: G2 Motorsports Park, Anna TX.", "Thanks to members and sponsors, NSXCA Cares closed at $38,180 — 127% of the $30,000 goal."],
+    "registration": {"open": false, "url": null, "member_price": null, "guest_price": null, "spots_left": null}
+  }
+]

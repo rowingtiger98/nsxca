@@ -1,0 +1,6 @@
+[
+  {"title": "1991 NSX — Formula Red, 5-speed", "price": 89500, "location": "Raleigh, NC", "image": "cars/first-generation-popup-red.png", "kind": "Car"},
+  {"title": "2002 NSX-T — Spa Yellow", "price": 142000, "location": "Scottsdale, AZ", "image": "cars/first-generation-popup-yellow.png", "kind": "Car"},
+  {"title": "2017 NSX — Nouvelle Blue Pearl", "price": 129900, "location": "Columbus, OH", "image": "cars/second-generation-new-blue.png", "kind": "Car"},
+  {"title": "OEM Type-R carbon wing (sample listing)", "price": 6500, "location": "Seattle, WA", "image": "hero/nsxr-wing.jpg", "kind": "Part"}
+]

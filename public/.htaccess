@@ -1,0 +1,17 @@
+# Front controller for Apache (Bluehost).
+# Real files (assets) are served directly; everything else goes to index.php.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # If links 404 or loop on your host, uncomment and match base_url's path:
+    # RewriteBase /nsxca/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Never serve dotfiles (.user.ini, .htaccess, .git...).
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

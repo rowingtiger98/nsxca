@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --carbon:#0d0e10; --panel:#16181b; --line:#26292e;
+  --white:#eef0f2; --dim:#878b92; --redline:#e1251b; --needle:#ff6a1a;
+  --f:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font:16px/1.6 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 56px}
+.wide{font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;border-bottom:1px solid var(--line)}
+header img{width:180px}
+nav{display:flex;gap:36px;font-size:14px;font-weight:500;color:#c9ccd1}
+nav a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--redline);padding-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font:700 14px/1 var(--f);font-stretch:112%;border-radius:2px}
+.btn-red{background:var(--redline);color:#fff}
+.btn-line{border:1px solid #4a4e55}
+/* hero */
+.hero{display:grid;grid-template-columns:660px 1fr;min-height:760px;border-bottom:1px solid var(--line)}
+.hero .tx{padding:110px 56px 80px calc((100vw - 1320px)/2 + 56px);display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{font-size:66px;line-height:.95;margin:0 0 30px}
+.hero p{color:#b5b9bf;font-size:18px;max-width:420px;margin:0 0 40px}
+.hero .ctas{display:flex;gap:12px}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:24px;margin-top:70px}
+.spec b{display:block;font-size:30px;font-stretch:125%;font-weight:700}
+.spec span{font-size:13px;color:var(--dim)}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) brightness(.9)}
+.hero .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,0) 30%);z-index:1}
+/* gauge band */
+.gauge-band{background:var(--carbon);border-bottom:1px solid var(--line);padding:110px 0}
+.gauge-band .wrap{display:grid;grid-template-columns:520px 1fr;gap:90px;align-items:center}
+.gauge{position:relative;width:520px;height:520px}
+.gauge svg{width:100%;height:100%}
+.gauge .read{position:absolute;left:0;right:0;top:63%;text-align:center}
+.gauge .read b{display:block;font-size:64px;line-height:1;font-stretch:125%;font-weight:700}
+.gauge .read span{font-size:14px;color:var(--dim)}
+.gb-tx h2{font-size:58px;line-height:1;margin:0 0 24px}
+.gb-tx p{color:#b5b9bf;max-width:480px;font-size:17px}
+.gb-meta{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:36px 0;border-top:1px solid var(--line)}
+.gb-meta div{padding:18px 0;border-bottom:1px solid var(--line)}
+.gb-meta dt{font-size:13px;color:var(--dim)} .gb-meta dd{margin:0;font-weight:600}
+/* events */
+.events{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px}
+.head h2{font-size:46px;line-height:1;margin:0}
+.head a{font-weight:600;font-size:14px;border-bottom:2px solid var(--redline);padding-bottom:4px}
+.ev-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.ev{background:var(--panel);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.ev .im{aspect-ratio:16/10;overflow:hidden;background:#222}
+.ev:first-child .im{aspect-ratio:16/8.4}
+.ev .im img{width:100%;height:100%;object-fit:cover}
+.ev .bd{padding:24px 26px 28px}
+.ev .date{font-size:13px;font-weight:600;color:var(--needle);font-stretch:112%}
+.ev h3{font-size:22px;line-height:1.2;margin:8px 0 6px;font-stretch:112%}
+.ev .loc{color:var(--dim);font-size:14px}
+/* regions */
+.regions{border-top:1px solid var(--line);padding:110px 0}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rg a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.rg .im{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
+.rg .im img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.9)}
+.rg a.hover .im img{filter:none;transform:scale(1.04)}
+.rg .tx{padding:20px 24px 22px}
+.rg a.hover{border-color:var(--redline);transform:translateY(-2px)}
+.rg b{display:block;font-size:22px;line-height:1.1;font-stretch:125%;font-weight:800;margin-bottom:8px}
+.rg span{font-size:13px;color:var(--dim);letter-spacing:.02em}
+.rg a.find{background:transparent;border-style:dashed;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.rg a.find b{font-size:16px;font-stretch:112%;font-weight:700}
+/* join */
+.join{position:relative;overflow:hidden;padding:120px 0;border-top:1px solid var(--line)}
+.join img{position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;filter:brightness(.7)}
+.join::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 40%,rgba(0,0,0,.2) 100%)}
+.join .wrap{position:relative;z-index:2}
+.join h2{font-size:64px;line-height:.98;margin:0 0 24px;max-width:640px}
+.join p{color:#b5b9bf;max-width:440px;font-size:17px;margin:0 0 36px}
+footer{border-top:1px solid var(--line);padding:44px 0;font-size:13px;color:#6f737a}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+footer img{width:140px}
+</style></head><body>
+<header><div class="wrap">
+  <img src="/Users/rhamner/repos/NSXCA/public/assets/img/logo/nsxca-white.png" alt="NSXCA">
+  <nav><a>Events</a><a>NSXPO</a><a>Regions</a><a>Membership</a><a>About</a></nav>
+  <div style="display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600"><a>Log in</a><a class="btn btn-red" style="padding:12px 20px">Join</a></div>
+</div></header>
+
+<section class="hero">
+  <div class="tx">
+    <div>
+      <h1 class="wide">Mid-engine since 1990.<br>Members since 1998.</h1>
+      <p>The official club for NSX owners and the people who want to be one. Track days, grand tours and regional drives, run by owners.</p>
+      <div class="ctas"><a class="btn btn-red">Join the club</a><a class="btn btn-line">Upcoming events</a></div>
+    </div>
+    <div class="spec"><div><b>30</b><span>NSXPOs held</span></div><div><b>7</b><span>regions</span></div><div><b>4</b><span>magazines a year</span></div></div>
+  </div>
+  <div class="ph"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/nsxr-wing.jpg" alt=""></div>
+</section>
+
+<section class="gauge-band"><div class="wrap">
+  <div class="gauge">
+    <svg viewBox="0 0 520 520" id="g"></svg>
+    <div class="read"><b>288</b><span>days to NSXPO 2027</span></div>
+  </div>
+  <div class="gb-tx">
+    <h2 class="wide">NSXPO 2027</h2>
+    <p>Five days of track sessions, a grand tour and the biggest NSX gathering outside Japan. Members hear the host city first.</p>
+    <dl class="gb-meta"><div><dt>Dates</dt><dd>Sep 29 – Oct 3, 2027</dd></div><div><dt>Host city</dt><dd>Announcing soon</dd></div><div><dt>Registration</dt><dd>Opens to members in spring</dd></div><div><dt>Last year</dt><dd>Florida, record turnout</dd></div></dl>
+    <a class="btn btn-red">Event details</a>
+  </div>
+</div></section>
+
+<section class="events"><div class="wrap">
+  <div class="head"><h2 class="wide">Upcoming events</h2><a>All events</a></div>
+  <div class="ev-grid">
+    <div class="ev"><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/nsxr-wing.jpg" style="object-position:50% 30%"></div><div class="bd"><div class="date">Sat, Jan 23, 2027</div><h3>MidWest Winter Tech Day</h3><div class="loc">Columbus, OH · Free for members</div></div></div>
+    <div class="ev"><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/events/vegas-night.jpg"></div><div class="bd"><div class="date">Fri, Mar 12, 2027</div><h3>NSX WestFest 2027</h3><div class="loc">Las Vegas, NV</div></div></div>
+    <div class="ev"><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/events/mid-east-meet.png"></div><div class="bd"><div class="date">Fri, May 14, 2027</div><h3>NSX Mid East Meet 2027</h3><div class="loc">Raleigh, NC</div></div></div>
+  </div>
+</div></section>
+
+<section class="regions"><div class="wrap">
+  <div class="head"><h2 class="wide">Find your region</h2><a>All regions</a></div>
+  <div class="rg">
+    <a><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/red-side.jpg" alt=""></div><div class="tx"><b>NorthWest</b><span>WA · OR · ID · MT · WY …</span></div></a>
+    <a class="hover"><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/garage-lineup.jpg" alt=""></div><div class="tx"><b>SouthWest</b><span>CA · NV · AZ · UT · HI</span></div></a>
+    <a><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/red-nose.jpg" alt=""></div><div class="tx"><b>SouthCentral</b><span>TX · OK · NM · CO · KS …</span></div></a>
+    <a><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/interior.jpg" alt=""></div><div class="tx"><b>MidWest</b><span>IL · IN · OH · MI · WI …</span></div></a>
+    <a><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/nsxr-wing.jpg" alt=""></div><div class="tx"><b>NorthEast</b><span>NY · NJ · PA · CT · MA …</span></div></a>
+    <a><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/group-red-oak.jpg" alt=""></div><div class="tx"><b>SouthEast</b><span>NC · SC · GA · FL · AL …</span></div></a>
+    <a><div class="im"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/camping.jpg" alt=""></div><div class="tx"><b>International</b><span>Canada · Mexico · Worldwide</span></div></a>
+    <a class="find"><b>Not sure which is yours?</b><span>Look up your state</span></a>
+  </div>
+</div></section>
+
+<section class="join">
+  <img src="/Users/rhamner/repos/NSXCA/public/assets/img/hero/red-side.jpg" alt="">
+  <div class="wrap">
+    <h2 class="wide">Your NSX deserves good company.</h2>
+    <p>$65 a year gets you NSX Driver magazine, member pricing from NSX specialists, NSXPO registration and a region full of owners.</p>
+    <a class="btn btn-red">Become a member</a>
+  </div>
+</section>
+<footer><div class="wrap"><img src="/Users/rhamner/repos/NSXCA/public/assets/img/logo/nsxca-white.png" alt=""><span>© 2026 NSX Club of America, Inc. NSX is a trademark of Honda Motor Co.</span></div></footer>
+
+<script>
+// Tachometer: 0–9 x1000 rpm across 240°, redline from 8.
+const s=document.getElementById('g'),cx=260,cy=260,R=230,NS='http://www.w3.org/2000/svg';
+const a0=-210,a1=30,max=9;
+const pt=(r,deg)=>[cx+r*Math.cos(deg*Math.PI/180),cy+r*Math.sin(deg*Math.PI/180)];
+const el=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);s.appendChild(e);return e};
+const arc=(r,f,t,c,w)=>{const[p,q]=[pt(r,f),pt(r,t)];el('path',{d:`M${p}A${r},${r} 0 ${t-f>180?1:0} 1 ${q}`,stroke:c,'stroke-width':w,fill:'none'})};
+el('circle',{cx,cy,r:R+18,fill:'#08090a',stroke:'#26292e'});
+arc(R-6,a0,a1,'#2a2d32',2);
+const ang=v=>a0+(a1-a0)*v/max;
+arc(R-14,ang(8),a1,'#e1251b',16);
+for(let i=0;i<=max*5;i++){const v=i/5,maj=i%5===0,d=ang(v);
+  const[p,q]=[pt(R-6,d),pt(R-(maj?36:20),d)];
+  el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:v>=8?'#e1251b':'#e6e8eb','stroke-width':maj?4:1.5});
+  if(maj){const[t1,t2]=pt(R-66,d);const t=el('text',{x:t1,y:t2+11,'text-anchor':'middle',fill:v>=8?'#e1251b':'#eef0f2','font-family':'Archivo','font-size':30,'font-weight':600,'font-stretch':'125%'});t.textContent=v;}}
+const lbl=el('text',{x:cx,y:cy-64,'text-anchor':'middle',fill:'#878b92','font-family':'Archivo','font-size':13});lbl.textContent='× 1000 r/min';
+// needle: share of the year elapsed since NSXPO 2026
+const v=max*(1-288/363), d=ang(v);const[n1,n2]=pt(R-28,d),[b1,b2]=pt(-26,d);
+el('line',{x1:b1,y1:b2,x2:n1,y2:n2,stroke:'#ff6a1a','stroke-width':6,'stroke-linecap':'round'});
+el('circle',{cx,cy,r:20,fill:'#1a1c1f',stroke:'#3a3d42','stroke-width':2});
+</script>
+</body></html>

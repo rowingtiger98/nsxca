@@ -1,0 +1,43 @@
+{
+  "_about": "Which Wild Apricot contact fields the site shows and lets members edit. Fields are referenced by WA system code (e.g. Phone, custom-13995335) or by field name. Fields not listed here are never shown or editable. 'edit' sections are editable only where Wild Apricot also allows members to edit that field. Codes come from the [login] layout line in storage/logs/php-error.log.",
+
+  "member_since": ["custom-16220594", "MemberSince"],
+  "member_number": "custom-16190529",
+  "region": "custom-16190530",
+  "renewal_type": "MemberRenewalType",
+
+  "car": {
+    "model": "custom-14199146",
+    "year": "custom-14199147",
+    "color": "custom-14199148",
+    "interior": "custom-14199213",
+    "notes": "custom-14199217"
+  },
+
+  "sections": [
+    {
+      "title": "Contact",
+      "show": true,
+      "edit": true,
+      "fields": ["Phone", "custom-13995335", "custom-14198992", "custom-13995336", "custom-13995337", "custom-13995338", "custom-13995339", "custom-16990227", "custom-14199218", "custom-14199219"]
+    },
+    {
+      "title": "My NSX",
+      "show": false,
+      "edit": true,
+      "fields": ["custom-14199146", "custom-14199147", "custom-14199148", "custom-14199213", "custom-14199217"]
+    },
+    {
+      "title": "Subscriptions",
+      "show": true,
+      "edit": true,
+      "fields": ["custom-13995322", "ReceiveNewsletters", "ReceiveEventReminders"]
+    },
+    {
+      "title": "Club",
+      "show": true,
+      "edit": false,
+      "fields": ["Groups"]
+    }
+  ]
+}

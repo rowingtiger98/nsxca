@@ -1,0 +1,36 @@
+config/config.local.php
+storage/cache/*
+!storage/cache/.gitkeep
+.DS_Store
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/server.log
+
+# Beta: reference copy of the old uploader. Holds credentials, session files
+# and members' photos, so it stays out of the repo entirely.
+Beta/
+storage/sessions/*
+!storage/sessions/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Board photos uploaded on the server
+public/assets/img/board_members/*
+!public/assets/img/board_members/.gitkeep
+!public/assets/img/board_members/.htaccess
+
+# Region banners and rep pictures uploaded on the server
+public/assets/img/regions/*
+!public/assets/img/regions/.gitkeep
+!public/assets/img/regions/.htaccess
+
+# Before-change copies made while there was no git; git history replaces them.
+backup-*/
+
+# NSX Driver issues (PDFs, covers, story lists): uploaded by web admins on the
+# server, which keeps the real copies.
+documents/NSXDriver/*
+!documents/NSXDriver/.gitkeep
+
+# PHP error logs written next to scripts by the host
+error_log

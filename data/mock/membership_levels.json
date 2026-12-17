@@ -1,0 +1,6 @@
+[
+  {"id": 101, "name": "One Year Membership", "price": 65, "period": "1 year", "auto_renew": false, "international": false, "description": "Full membership for US members."},
+  {"id": 102, "name": "One Year Membership (with auto-renew)", "price": 65, "period": "1 year", "auto_renew": true, "international": false, "description": "Full membership for US members, renews automatically."},
+  {"id": 103, "name": "International Member", "price": 75, "period": "1 year", "auto_renew": false, "international": true, "description": "For members outside the US — includes international magazine shipping."},
+  {"id": 104, "name": "International Member (with auto-renew)", "price": 75, "period": "1 year", "auto_renew": true, "international": true, "description": "International membership, renews automatically."}
+]

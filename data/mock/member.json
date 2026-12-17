@@ -1,0 +1,67 @@
+{
+  "id": 50021,
+  "first_name": "Alex",
+  "last_name": "Sample",
+  "email": "member@example.com",
+  "level": "One Year Membership (with auto-renew)",
+  "status": "Active",
+  "membership_enabled": true,
+  "member_since": "2014-06-02",
+  "renewal_due": "2027-06-02",
+  "region": "southeast",
+  "profile_url": "#",
+  "profile": [
+    {
+      "title": "Contact",
+      "rows": {
+        "Phone": "(555) 010-0000",
+        "Address": "123 Sample St",
+        "City": "Sampleville",
+        "State/Province": "GA",
+        "Zip/Post Code": "30000",
+        "Country": "United States"
+      }
+    },
+    {
+      "title": "Subscriptions",
+      "rows": {
+        "NSX Driver Subscription": "Print + digital (sample)",
+        "Member emails and newsletters": "Yes"
+      }
+    },
+    {
+      "title": "Club",
+      "rows": {
+        "Group participation": "Track day group (sample)"
+      }
+    }
+  ],
+  "cars": [
+    {
+      "year": 1991,
+      "model": "NSX",
+      "color": "Formula Red",
+      "image": "cars/first-generation-popup-red.png"
+    },
+    {
+      "year": 2017,
+      "model": "NSX",
+      "color": "Valencia Red Pearl",
+      "image": "cars/second-generation-new-red.png"
+    }
+  ],
+  "registrations": [
+    {
+      "slug": "nsx-mid-east-meet-2027",
+      "status": "Confirmed"
+    },
+    {
+      "slug": "nsxpo-2026",
+      "status": "Attended"
+    }
+  ],
+  "renewal_type": "Recurring payments",
+  "member_number": "NSX-0421 (sample)",
+  "car_notes": "Sample notes: 1991 has a Comptech exhaust; the 2017 is bone stock.",
+  "is_admin": true
+}

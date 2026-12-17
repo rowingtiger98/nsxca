@@ -1,0 +1,9 @@
+[
+  {"slug": "northwest", "name": "NorthWest", "states": ["WA","OR","ID","MT","WY","AK"], "blurb": "Mountain passes, Pacific Raceways and coffee-fuelled canyon runs.", "director": "Regional Director (TBD)", "image": "hero/red-side.jpg"},
+  {"slug": "southwest", "name": "SouthWest", "states": ["CA","NV","AZ","UT","HI"], "blurb": "Desert drives, Willow Springs and the best weather for NSX ownership.", "director": "Regional Director (TBD)", "image": "hero/garage-lineup.jpg"},
+  {"slug": "southcentral", "name": "SouthCentral", "states": ["TX","OK","NM","CO","KS","LA","AR"], "blurb": "Big skies, long highways and Texas-sized track days.", "director": "Regional Director (TBD)", "image": "hero/red-nose.jpg"},
+  {"slug": "midwest", "name": "MidWest", "states": ["IL","IN","OH","MI","WI","MN","IA","MO","NE","ND","SD"], "blurb": "Road America, Mid-Ohio and a winter tech-day tradition.", "director": "Regional Director (TBD)", "image": "hero/interior.jpg"},
+  {"slug": "northeast", "name": "NorthEast", "states": ["NY","NJ","PA","CT","MA","RI","VT","NH","ME","DE","MD","DC"], "blurb": "Watkins Glen, fall foliage tours and holiday dinners.", "director": "Regional Director (TBD)", "image": "hero/nsxr-wing.jpg"},
+  {"slug": "southeast", "name": "SouthEast", "states": ["NC","SC","GA","FL","AL","MS","TN","KY","VA","WV"], "blurb": "The Dragon, VIR, and the Mid East Meet in Raleigh.", "director": "Regional Director (TBD)", "image": "hero/group-red-oak.jpg"},
+  {"slug": "international", "name": "International", "states": ["Canada","Mexico","Worldwide"], "blurb": "Members around the globe — including our friends at NSXTRA in Canada.", "director": "International Liaison (TBD)", "image": "hero/camping.jpg"}
+]

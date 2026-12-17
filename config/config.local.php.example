@@ -1,0 +1,35 @@
+<?php
+/**
+ * Server settings + secrets. Copy to config/config.local.php ON THE SERVER
+ * (never commit it; it's git-ignored) and fill in the blanks.
+ */
+return [
+    'base_url' => 'https://nsxmeetup.com/nsxca',
+    'debug'    => false,
+
+    'sources' => [
+        'members' => 'wildapricot',   // real NSXCA login + profile
+        'events'  => 'mock',          // switch once an API key is added
+        'levels'  => 'mock',
+    ],
+
+    // Deploy aid page at /setup-check. Turn off when all green.
+    'setup_check' => true,
+
+    // Turn on just long enough to see your raw WA record on /account.
+    'debug_profile' => true,
+
+    // Same DB user/password as the NSXMeetup site's config.php (DB_USER / DB_PASS).
+    'db' => [
+        'user' => '',
+        'pass' => '',
+    ],
+
+    'wildapricot' => [
+        'client_id'     => '',   // the authorized app whose trusted domain is nsxmeetup.com
+        'client_secret' => '',
+        // Server application API key, READ-ONLY. Needed to read members' full
+        // profiles (member since, renewal, custom fields). Keep secret.
+        'api_key'       => '',
+    ],
+];

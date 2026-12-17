@@ -1,0 +1,17 @@
+# Fallback ONLY: used if the whole repo is placed inside the web folder
+# (e.g. public_html/nsxmeetup/nsxca/) instead of symlinking that folder to
+# public/. Sends every request into public/ so config/, src/, storage/ etc.
+# can never be fetched directly.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteBase /nsxca/
+    RewriteRule ^(\.git|config|src|templates|data|documents|storage|sql|Beta)(/|$) - [F,L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^(\.|README|composer)">
+    Require all denied
+</FilesMatch>

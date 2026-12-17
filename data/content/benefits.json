@@ -1,0 +1,8 @@
+[
+  {"icon": "book", "title": "NSX Driver magazine", "text": "The quarterly club magazine — tech, history, member cars and event coverage, delivered to your door."},
+  {"icon": "tag", "title": "Vendor & dealer discounts", "text": "Member pricing from NSX specialists, parts suppliers and participating Acura dealerships."},
+  {"icon": "flag", "title": "NSXPO access", "text": "Member registration for the annual NSXPO — track days, tours and the largest NSX gathering outside Japan."},
+  {"icon": "pin", "title": "Regional events", "text": "Drives, meets, tech days and dinners organised by your regional directors."},
+  {"icon": "car", "title": "Member classifieds", "text": "Buy and sell cars and parts with people who know (and care for) the NSX."},
+  {"icon": "users", "title": "A community since 1998", "text": "Decades of ownership knowledge, a friendly forum and people who'll lend you a jack stand."}
+]
