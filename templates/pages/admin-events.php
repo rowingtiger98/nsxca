@@ -21,7 +21,7 @@ $when = function (array $ev): string {
         <?php else: ?>
             Nothing is waiting for approval.
         <?php endif; ?>
-        <?= $isAdmin ? 'As a web admin you see every region.' : '' ?>
+        <?= $isAdmin ? 'You can manage events in every region.' : '' ?>
     </p>
 </section>
 

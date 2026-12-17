@@ -69,6 +69,9 @@ $active = is_active_member($member);
     <?php if (!empty($adminTools)): ?>
         <div class="panel span-2" id="admin-tools">
             <h3>My NSXCA Admin Tools</h3>
+            <?php if ($roles = role_labels($member)): ?>
+                <p class="muted my-roles">Your roles: <?= e(implode(', ', $roles)) ?></p>
+            <?php endif; ?>
             <?= partial('partials/admin-tools', $adminTools) ?>
         </div>
     <?php endif; ?>

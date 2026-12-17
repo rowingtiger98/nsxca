@@ -29,7 +29,7 @@ use NSXCA\Services\WildApricot\RegionalEvents;
 $eventRegionsFor = function (array $m) use ($publicRegions): array {
     $out = [];
     foreach ($publicRegions() as $r) {
-        if (is_admin($m) || (is_region_rep($m) && $r['email'] && strcasecmp($r['email'], trim((string) $m['email'])) === 0)) {
+        if (can_manage_all_events($m) || (is_region_rep($m) && $r['email'] && strcasecmp($r['email'], trim((string) $m['email'])) === 0)) {
             $out[$r['slug']] = $r;
         }
     }
@@ -164,20 +164,20 @@ $router->get('/admin/events', function () use ($requireTools, $eventRegionsFor, 
     $error = null;
     if ($regions) {
         try {
-            $events = $regionalEvents()->list(is_admin($m) ? null : array_keys($regions));
+            $events = $regionalEvents()->list(can_manage_all_events($m) ? null : array_keys($regions));
         } catch (Throwable $ex) {
             error_log('[regional-events] list failed: ' . $ex->getMessage());
             $error = 'Couldn’t load events from Wild Apricot right now. Please try again in a few minutes.';
         }
     }
-    render('admin-events', ['title' => 'Regional events', 'regions' => $regions, 'events' => $events, 'error' => $error, 'isAdmin' => is_admin($m)]);
+    render('admin-events', ['title' => 'Regional events', 'regions' => $regions, 'events' => $events, 'error' => $error, 'isAdmin' => can_manage_all_events($m)]);
 });
 
 $router->get('/admin/events/{id}', function (string $id) use ($requireTools, $manageableEvent, $eventRegionsFor) {
     $m = $requireTools();
     $ev = $manageableEvent($m, $id);
     render('admin-event-edit', ['title' => 'Edit event', 'ev' => $ev, 'f' => $ev['form'], 'region' => $ev['region'],
-        'errors' => [], 'regions' => $eventRegionsFor($m), 'isAdmin' => is_admin($m)]);
+        'errors' => [], 'regions' => $eventRegionsFor($m), 'isAdmin' => can_manage_all_events($m)]);
 });
 
 $router->post('/admin/events/{id}', function (string $id) use ($requireTools, $manageableEvent, $eventRegionsFor, $regionalEvents) {
@@ -203,7 +203,7 @@ $router->post('/admin/events/{id}', function (string $id) use ($requireTools, $m
         }
     }
     render('admin-event-edit', ['title' => 'Edit event', 'ev' => $ev, 'f' => $f, 'region' => $region,
-        'errors' => $errors, 'regions' => $regions, 'isAdmin' => is_admin($m)], 422);
+        'errors' => $errors, 'regions' => $regions, 'isAdmin' => can_manage_all_events($m)], 422);
 });
 
 $router->post('/admin/events/{id}/approve', function (string $id) use ($requireTools, $manageableEvent, $regionalEvents) {

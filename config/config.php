@@ -89,6 +89,12 @@ $config = [
         'max_per_member' => 100,
     ],
 
+    // Permanent overlords: login emails that can give and remove site roles on
+    // /admin/roles, and can't be removed there. Set it in config.local.php on the
+    // server (this file is public in the repository), e.g.
+    //   'overlords' => 'someone@example.com, other@example.com',
+    'overlords' => '',
+
     // NSX Driver issues: PDFs live in documents/NSXDriver/<year>/. The home
     // page shows the newest issue (highest year, then highest issue number).
     'magazine' => [
