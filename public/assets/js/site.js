@@ -235,3 +235,50 @@ document.querySelectorAll('[data-refresh-form]').forEach((form) => {
     });
 });
 
+// Forms that need a yes first (e.g. deleting a photo).
+document.querySelectorAll('form[data-confirm]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+        if (!window.confirm(form.dataset.confirm)) e.preventDefault();
+    });
+});
+
+// Photo viewer: links marked data-lightbox open the full photo over the page.
+(() => {
+    const links = [...document.querySelectorAll('a[data-lightbox]')];
+    if (!links.length || typeof HTMLDialogElement !== 'function') return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.setAttribute('aria-label', 'Photo');
+    dlg.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>'
+        + '<button type="button" class="lightbox-close" aria-label="Close">×</button>'
+        + '<button type="button" class="lightbox-prev" aria-label="Previous photo">‹</button>'
+        + '<button type="button" class="lightbox-next" aria-label="Next photo">›</button>';
+    document.body.append(dlg);
+    const img = dlg.querySelector('img');
+    const cap = dlg.querySelector('figcaption');
+    let at = 0;
+    const show = (i) => {
+        at = (i + links.length) % links.length;
+        const a = links[at];
+        img.src = a.href;
+        img.alt = a.querySelector('img')?.alt || '';
+        cap.textContent = a.dataset.caption || '';
+        cap.hidden = !a.dataset.caption;
+    };
+    links.forEach((a, i) => a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let "open in new tab" work
+        e.preventDefault();
+        show(i);
+        dlg.showModal();
+    }));
+    dlg.querySelector('.lightbox-close').addEventListener('click', () => dlg.close());
+    dlg.querySelector('.lightbox-prev').addEventListener('click', () => show(at - 1));
+    dlg.querySelector('.lightbox-next').addEventListener('click', () => show(at + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+    });
+    dlg.addEventListener('close', () => { img.removeAttribute('src'); });
+    if (links.length < 2) dlg.querySelectorAll('.lightbox-prev, .lightbox-next').forEach((b) => { b.hidden = true; });
+})();

@@ -33,6 +33,13 @@ $isAdmin = is_admin(); ?>
             <div><h3>Regions</h3><p class="muted">Each region’s page: banner, description, states and its representative.</p></div>
         </a>
     <?php endif; ?>
+    <?php if (can_review_photos()):
+        try { $waitingPhotos = services()->albums()->countStatus('pending'); } catch (Throwable) { $waitingPhotos = null; } ?>
+        <a class="panel admin-tool" href="<?= url('/admin/photos') ?>">
+            <span class="benefit-icon"><?= icon('image') ?></span>
+            <div><h3>Photo reviews<?php if ($waitingPhotos): ?> <span class="tag tag-wait"><?= $waitingPhotos ?> waiting</span><?php endif; ?></h3><p class="muted">Approve members’ photos for User Images, and answer requests for more album space.</p></div>
+        </a>
+    <?php endif; ?>
     <?php if (can_edit_magazine()): ?>
         <a class="panel admin-tool" href="<?= url('/admin/magazine') ?>">
             <span class="benefit-icon"><?= icon('book') ?></span>

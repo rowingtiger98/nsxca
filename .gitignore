@@ -34,3 +34,7 @@ documents/NSXDriver/*
 
 # PHP error logs written next to scripts by the host
 error_log
+
+# Members' photo albums (uploads)
+Photos/Users/*
+!Photos/Users/.gitkeep

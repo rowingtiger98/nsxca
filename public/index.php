@@ -536,6 +536,8 @@ require ROOT . '/src/Routes/magazine.php';
 require ROOT . '/src/Routes/roles.php';
 // /admin/reports (web masters: membership numbers from Wild Apricot)
 require ROOT . '/src/Routes/reports.php';
+// /members-only/my-album, /members-only/user-images, /admin/photos (members' photo albums)
+require ROOT . '/src/Routes/albums.php';
 
 $router->get('/admin/board', function () use ($requireAdmin, $withBoard) {
     $requireAdmin();
@@ -1002,6 +1004,8 @@ $router->get('/setup-check', function () use ($loginRedirectUri) {
         ['Session folder in use', session_save_path() === ROOT . '/storage/sessions', ''],
         ['upload_max_filesize ≥ 10M', ini_bytes('upload_max_filesize') >= 10 * 1048576, (string) ini_get('upload_max_filesize')],
         ['NSX Driver folder writable (magazine uploads)', is_writable((string) config('magazine.dir')), 'documents/NSXDriver'],
+        ['Photo albums folder writable', is_writable((string) config('albums.dir')), 'Photos/Users'],
+        ['GD image library (photo albums)', function_exists('imagecreatefromjpeg') && function_exists('imagecreatefromwebp'), extension_loaded('gd') ? 'gd loaded' : 'gd missing'],
         ['upload_max_filesize ≥ 20M (magazine PDFs)', ini_bytes('upload_max_filesize') >= 20 * 1048576, (string) ini_get('upload_max_filesize')],
         ['post_max_size ≥ 24M (magazine PDFs)', ini_bytes('post_max_size') >= 24 * 1048576, (string) ini_get('post_max_size')],
         ['debug is off', !config('debug'), ''],

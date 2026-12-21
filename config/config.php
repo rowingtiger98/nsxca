@@ -89,6 +89,16 @@ $config = [
         'max_per_member' => 100,
     ],
 
+    // Members' photo albums: Photos/Users/<Wild Apricot contact id>/ (outside public/).
+    // quota_mb is each member's default allowance; reviewers can grant more on request.
+    'albums' => [
+        'dir'              => __DIR__ . '/../Photos/Users',
+        'quota_mb'         => 100,
+        'max_upload_bytes' => 25 * 1024 * 1024,   // per photo before resizing (php.ini limits also apply)
+        'max_px'           => 2048,               // longest side of the stored photo
+        'request_options'  => [250, 500, 1000],   // allowances a member can ask for, in MB
+    ],
+
     // Permanent overlords: login emails that can give and remove site roles on
     // /admin/roles, and can't be removed there. Set it in config.local.php on the
     // server (this file is public in the repository), e.g.

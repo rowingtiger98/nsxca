@@ -224,6 +224,18 @@ function json_response(array $data, int $status = 200): never
 }
 
 /** Parse php.ini sizes like "8M". */
+/** 1536 -> "1.5 KB", 104857600 -> "100 MB". */
+function human_bytes(int $bytes): string
+{
+    foreach (['GB' => 1073741824, 'MB' => 1048576, 'KB' => 1024] as $unit => $size) {
+        if ($bytes >= $size) {
+            $n = $bytes / $size;
+            return ($n >= 10 || floor($n) == $n ? number_format($n) : number_format($n, 1)) . ' ' . $unit;
+        }
+    }
+    return $bytes . ' bytes';
+}
+
 function ini_bytes(string $key): int
 {
     $v = trim((string) ini_get($key));
@@ -318,6 +330,12 @@ function can_manage_all_events(?array $member = null): bool
 function can_edit_magazine(?array $member = null): bool
 {
     return is_admin($member) || has_site_role('driver_editor', $member);
+}
+
+/** Approving and denying photos for the shared User Images page, and requests for album space. */
+function can_review_photos(?array $member = null): bool
+{
+    return is_admin($member);   // a board role can be added here later
 }
 
 /** The shop tool (once the store is connected). */
