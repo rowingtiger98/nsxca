@@ -53,6 +53,14 @@ final class ServiceFactory
         return new RegionalEvents($this->wa(), array_keys($this->eventImagesByRegion()));
     }
 
+    public function membershipReport(): WildApricot\MembershipReport
+    {
+        if (($this->config['wildapricot']['api_key'] ?? '') === '') {
+            throw new \RuntimeException('Reports need the Wild Apricot API key in config.local.php.');
+        }
+        return new WildApricot\MembershipReport($this->wa(), $this->config['cache_dir']);
+    }
+
     /**
      * Region slug => default event image (under assets/img/). Regions from the
      * database are included too, so a region added there is recognised in WA tags.

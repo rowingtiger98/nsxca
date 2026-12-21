@@ -226,3 +226,12 @@
         });
     });
 })();
+
+// Reports: refreshing from Wild Apricot takes a while; say so.
+document.querySelectorAll('[data-refresh-form]').forEach((form) => {
+    form.addEventListener('submit', () => {
+        const btn = form.querySelector('button');
+        if (btn) { btn.disabled = true; btn.textContent = 'Refreshing… about 15 seconds'; }
+    });
+});
+

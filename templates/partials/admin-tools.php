@@ -20,6 +20,10 @@ $isAdmin = is_admin(); ?>
         </a>
     <?php endif; ?>
     <?php if ($isAdmin): ?>
+        <a class="panel admin-tool" href="<?= url('/admin/reports') ?>">
+            <span class="benefit-icon"><?= icon('chart') ?></span>
+            <div><h3>Reports</h3><p class="muted">Club numbers from Wild Apricot: membership by level, region and state, who joined when, renewals due and lapsed members.</p></div>
+        </a>
         <a class="panel admin-tool" href="<?= url('/admin/board') ?>">
             <span class="benefit-icon"><?= icon('users') ?></span>
             <div><h3>Board members</h3><p class="muted">Add, edit and remove board members shown on the About page, including their photos and bios. Import from the Wild Apricot “<?= e(config('board_group', 'Board Members')) ?>” group.</p></div>

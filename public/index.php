@@ -534,6 +534,8 @@ require ROOT . '/src/Routes/regional-events.php';
 require ROOT . '/src/Routes/magazine.php';
 // /admin/roles (overlords give and remove site roles)
 require ROOT . '/src/Routes/roles.php';
+// /admin/reports (web masters: membership numbers from Wild Apricot)
+require ROOT . '/src/Routes/reports.php';
 
 $router->get('/admin/board', function () use ($requireAdmin, $withBoard) {
     $requireAdmin();
