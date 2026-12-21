@@ -11,6 +11,14 @@
             <span class="benefit-icon"><?= icon('book') ?></span>
             <div><h3>NSX Driver archive</h3><p class="muted">Every issue of the club magazine on the site, to read online with page turns.</p></div>
         </a>
+        <a class="panel admin-tool" href="<?= url('/members-only/user-images') ?>">
+            <span class="benefit-icon"><?= icon('image') ?></span>
+            <div><h3>User Images</h3><p class="muted">Photos from members’ albums: cars, drives and events.</p></div>
+        </a>
+        <a class="panel admin-tool" href="<?= url('/members-only/my-album') ?>">
+            <span class="benefit-icon"><?= icon('image') ?></span>
+            <div><h3>My photo album</h3><p class="muted">Keep your own NSX photos here, and share the best ones on User Images.</p></div>
+        </a>
         <a class="panel admin-tool" href="<?= url('/events/new') ?>">
             <span class="benefit-icon"><?= icon('flag') ?></span>
             <div><h3>Create a regional event</h3><p class="muted">Plan a drive, meet or tech day. Your regional representative approves it before it goes on the site.</p></div>

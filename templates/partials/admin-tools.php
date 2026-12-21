@@ -20,6 +20,10 @@ $isAdmin = is_admin(); ?>
         </a>
     <?php endif; ?>
     <?php if ($isAdmin): ?>
+        <a class="panel admin-tool" href="<?= url('/admin/reports') ?>">
+            <span class="benefit-icon"><?= icon('chart') ?></span>
+            <div><h3>Reports</h3><p class="muted">Club numbers from Wild Apricot: membership by level, region and state, who joined when, renewals due and lapsed members.</p></div>
+        </a>
         <a class="panel admin-tool" href="<?= url('/admin/board') ?>">
             <span class="benefit-icon"><?= icon('users') ?></span>
             <div><h3>Board members</h3><p class="muted">Add, edit and remove board members shown on the About page, including their photos and bios. Import from the Wild Apricot “<?= e(config('board_group', 'Board Members')) ?>” group.</p></div>
@@ -27,6 +31,13 @@ $isAdmin = is_admin(); ?>
         <a class="panel admin-tool" href="<?= url('/admin/regions') ?>">
             <span class="benefit-icon"><?= icon('pin') ?></span>
             <div><h3>Regions</h3><p class="muted">Each region’s page: banner, description, states and its representative.</p></div>
+        </a>
+    <?php endif; ?>
+    <?php if (can_review_photos()):
+        try { $waitingPhotos = services()->albums()->countStatus('pending'); } catch (Throwable) { $waitingPhotos = null; } ?>
+        <a class="panel admin-tool" href="<?= url('/admin/photos') ?>">
+            <span class="benefit-icon"><?= icon('image') ?></span>
+            <div><h3>Photo reviews<?php if ($waitingPhotos): ?> <span class="tag tag-wait"><?= $waitingPhotos ?> waiting</span><?php endif; ?></h3><p class="muted">Approve members’ photos for User Images, and answer requests for more album space.</p></div>
         </a>
     <?php endif; ?>
     <?php if (can_edit_magazine()): ?>

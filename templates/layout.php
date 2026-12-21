@@ -10,7 +10,7 @@ $nav = [
     '/membership' => 'Membership',
 ];
 if (is_active_member($member)) {   // the pages themselves check again: see /members-only and /events/new
-    $nav['/members-only'] = ['Members Only', ['/members-only' => 'Members Only area', '/members-only/nsx-driver' => 'NSX Driver archive', '/events/new' => 'Create a regional event']];
+    $nav['/members-only'] = ['Members Only', ['/members-only' => 'Members Only area', '/members-only/nsx-driver' => 'NSX Driver archive', '/members-only/user-images' => 'User Images', '/members-only/my-album' => 'My photo album', '/events/new' => 'Create a regional event']];
 }
 $nav['/nsxpo'] = 'NSXPO';
 // Pages reached from a drop-down (e.g. /events/new): only the drop-down is highlighted, not "Events" too.

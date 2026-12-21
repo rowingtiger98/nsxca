@@ -158,6 +158,8 @@ function icon(string $name, string $class = 'icon'): string
         'book'     => '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
         'tag'      => '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
         'flag'     => '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+        'download' => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+        'chart'    => '<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
         'users'    => '<circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/>',
         'heart'    => '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
         'mail'     => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
@@ -222,6 +224,18 @@ function json_response(array $data, int $status = 200): never
 }
 
 /** Parse php.ini sizes like "8M". */
+/** 1536 -> "1.5 KB", 104857600 -> "100 MB". */
+function human_bytes(int $bytes): string
+{
+    foreach (['GB' => 1073741824, 'MB' => 1048576, 'KB' => 1024] as $unit => $size) {
+        if ($bytes >= $size) {
+            $n = $bytes / $size;
+            return ($n >= 10 || floor($n) == $n ? number_format($n) : number_format($n, 1)) . ' ' . $unit;
+        }
+    }
+    return $bytes . ' bytes';
+}
+
 function ini_bytes(string $key): int
 {
     $v = trim((string) ini_get($key));
@@ -316,6 +330,12 @@ function can_manage_all_events(?array $member = null): bool
 function can_edit_magazine(?array $member = null): bool
 {
     return is_admin($member) || has_site_role('driver_editor', $member);
+}
+
+/** Approving and denying photos for the shared User Images page, and requests for album space. */
+function can_review_photos(?array $member = null): bool
+{
+    return is_admin($member);   // a board role can be added here later
 }
 
 /** The shop tool (once the store is connected). */

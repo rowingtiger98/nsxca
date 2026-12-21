@@ -7,7 +7,7 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
     # RewriteBase /nsxca/
-    RewriteRule ^(\.git|config|src|templates|data|documents|storage|sql|Beta)(/|$) - [F,L]
+    RewriteRule ^(\.git|config|src|templates|data|documents|Photos|storage|sql|Beta)(/|$) - [F,L]
     RewriteCond %{REQUEST_URI} !/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
